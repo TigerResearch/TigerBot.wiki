@@ -48,6 +48,8 @@ for df in dfs:
 
 得益于[Peft](https://github.com/huggingface/peft)库的工程实现，在已有的任意模型上叠加LoRA非常简单。Peft中自动寻找模型线性层，添加adapter，以及合并参数的实现非常漂亮，调用极其简单。[https://github.com/artidoro/qlora](https://github.com/artidoro/qlora) 额外实现了训练的量化操作，进一步降低了内存需求（需要升级transformers版本）。
 
+训练前需要安装`train/requirements_qlora.txt`中的依赖(`pip install -r requirements_qlora.txt`)。
+
 - 使用QLoRA微调
 
   ```shell
