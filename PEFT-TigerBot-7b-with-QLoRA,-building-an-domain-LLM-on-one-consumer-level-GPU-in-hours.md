@@ -59,7 +59,7 @@ for df in dfs:
 - 全量微调
 
   ```shell
-  deepspeed --include="localhost:0,1,2,3" ./train/train_with_qlora.py --deepspeed ./ds_config/ds_config_qlora.json --full_finetune True --model_name_or_path TigerResearch/tigerbot-7b-sft --output_dir ./sft-full-finetune --data_files ./medical_qa_6000.jsonl --do_train --do_eval --num_train_epochs 1 --learning_rate 1e-5 --evaluation_strategy steps --eval_steps 1000 --bf16 True --bits 16 --logging_steps 10 --pad_to_max_length True --per_device_train_batch_size 1 --per_device_eval_batch_size 2
+  deepspeed --include="localhost:0,1,2,3" ./train_with_qlora.py --deepspeed ./ds_config/ds_config_qlora.json --full_finetune True --model_name_or_path TigerResearch/tigerbot-7b-sft --output_dir ./sft-full-finetune --data_files ./medical_qa_6000.jsonl --do_train --do_eval --num_train_epochs 1 --learning_rate 1e-5 --evaluation_strategy steps --eval_steps 1000 --bf16 True --bits 16 --logging_steps 10 --pad_to_max_length True --per_device_train_batch_size 1 --per_device_eval_batch_size 2
   ```
 
   - 3090*4
@@ -79,7 +79,7 @@ model = PeftModel.from_pretrained(model, './adapter_model', is_trainable=False)
 model = model_peft.merge_and_unload()
 ```
 
-以原模型推理速度（token/s）为基准，不合并参数会带来**33.234%**的推理速度损失，merge后的推理速度与原模型持平（**100.077%**）。
+以原模型推理速度（token/s）为基准，不合并参数会带来 **33.234%** 的推理速度损失，merge后的推理速度与原模型持平（**100.077%**）。
 
 ## Result
 
@@ -110,7 +110,7 @@ generation_kwargs = {
 
 tigerbot-7b-sft：未经medical-qa数据微调的模型
 
-tigerbot-7b-qlora-sft：tigerbot-7b-sft经过**qlora**微调2.4k step后的模型
+tigerbot-7b-qlora-sft：tigerbot-7b-sft经过**QLoRA**微调2.4k step后的模型
 
 Tigerbot-7b-full-sf：tigerbot-7b-sft经过**全参数**微调2k step后的模型
 
