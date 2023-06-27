@@ -37,7 +37,7 @@ for df in dfs:
 ```
 
 ```
-{"instruction": "\n\n### Instruction:\n\n\n### Instruction:\n成年人一旦感染乙肝病毒后是不是都进入急性", "input": null, "output": "\n\n### Response:\n\n\n### Response:\n感染乙肝后，一般情况下并非都是会出现急性经过。相对而言根据发病特点，也可能会存在病情迁延，转化成慢性经过。"}
+{"instruction": "\n\n### Instruction:\n成年人一旦感染乙肝病毒后是不是都进入急性", "input": null, "output": "\n\n### Response:\n\n\n### Response:\n感染乙肝后，一般情况下并非都是会出现急性经过。相对而言根据发病特点，也可能会存在病情迁延，转化成慢性经过。"}
 {"instruction": "\n\n### Instruction:\n风热感冒致鼻塞吃什么药", "input": null, "output": "\n\n### Response:\n你描述的情况可能是风热感冒引起的，可以用双黄连口服液治疗。饮食宜清淡，不能吃辛辣刺激之品，多喝水。可以适当锻炼。"}
 {"instruction": "\n\n### Instruction:\n每天晚上左心脏痛，白天就不痛了。", "input": null, "output": "\n\n### Response:\n考虑是有冠心病的情况，可以做一下心电图看看，必要时做一下冠脉造影看看，治疗冠心病可以服用消心痛、立普妥、阿司匹林等，或者舌下含服硝酸甘油治疗。平时一定要注意休息，避免劳累和情绪激动。祝早日康复"}
 ```
