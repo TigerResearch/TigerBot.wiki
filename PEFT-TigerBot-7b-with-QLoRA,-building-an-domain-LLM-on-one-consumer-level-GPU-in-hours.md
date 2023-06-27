@@ -91,11 +91,11 @@ peft后的medical-bot模型可以从[huggingface](https://huggingface.co/TigerRe
 
 全量微调的模型在2k步时出现了过拟合的现象，终止了后续训练；qlora-sft完整地跑完了2个epoch，没有出现过拟合现象。qlora-sft设置了`gradient_accumulation_steps=4`，模拟了`batch_size=4`的情况。
 
-<img src="https://github.com/TigerResearch/TigerBot/blob/main/image/peft_train_loss.png" width="60%" height="60%">
+<img src="https://github.com/TigerResearch/TigerBot/blob/main/image/peft_train_loss.png" alt="Train loss" width="80%" height="80%"/>
 
-<img src="https://github.com/TigerResearch/TigerBot/blob/main/image/peft_eval_loss.png" width="60%" height="60%">
+<img src="https://github.com/TigerResearch/TigerBot/blob/main/image/peft_eval_loss.png" alt="Eval loss" width="80%" height="80%"/>
 
-<img src="https://github.com/TigerResearch/TigerBot/blob/main/image/peft_metrics.png" width="60%" height="60%">
+<img src="https://github.com/TigerResearch/TigerBot/blob/main/image/peft_metrics.png" alt="Metric" width="80%" height="80%"/>
 
 ### Model output
 
