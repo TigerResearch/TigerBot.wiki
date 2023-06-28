@@ -78,7 +78,7 @@ from peft import PeftModel
 
 model = transformers.AutoModelForCausalLM.from_pretrained("TigerResearch/tigerbot-7b-sft")
 model = PeftModel.from_pretrained(model, './adapter_model', is_trainable=False)
-model = model_peft.merge_and_unload()
+model = model.merge_and_unload()
 ```
 
 以原模型推理速度（token/s）为基准，不合并参数会带来 **33.234%** 的推理速度损失，merge后的推理速度与原模型持平（**100.077%**）。
