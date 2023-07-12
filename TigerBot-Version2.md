@@ -7,5 +7,9 @@
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/b50e9649-d2f2-4059-9acd-3f6828a9efda)
                                     图1: tigerbot-7b-base-v2在public NLP 7 tasks evaluation performance
 
+
+<p align="center" width="100%">
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/2342e5c0-23be-4c69-ab6b-fcb404cb4bb2)
-                                                  图2: tigerbot-7b-base-v2预训练数据分布
+图2: tigerbot-7b-base-v2预训练数据分布
+</p>
+                                                  
