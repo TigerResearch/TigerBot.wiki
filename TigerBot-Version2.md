@@ -88,7 +88,7 @@ tigerbot-7b-sft-v2的chat样例如下所示：
 我们大量实验发现重要的训练参数包括：learning rate (LR), (global) batch size, adam regularizers (alpha, beta)。最优的参数没有理论结果，也是数据和基座模型的函数。我们先用较小的training/eval dataset上（e.g., 1% random sample），快速geometric search找到超参的范围；然后在全集training/eval dataset上geometric search到最佳超参。百亿量级的模型的监督微调在综合任务数据集上的best-practice global batch是512-2048，LR是1e-5 - 2e-5，warmup fixed LR；而千亿参数模型训练在2epoch之后会有loss explosion现象，所以我们配合adam regularizer (beta2=0.95), 和warmup cosine LR schedule。
 
 #### 5. self-evoluation
-我们在预训练数据中混合入10%的监督微调数据，用非监督的格式。背后的直觉是预训练让模型专注基础知识p(t_n | t_n-1…)，监督学习让模型专注指令完成p(response | instruction)。在sft的训练过程中，大部分的gradient会指向完成指令的方向，因为数据中的基础知识已经在预训练中学习过。这就是我们让模型自我进化的思想（self-evoluation），这和人类循序渐进的学习知识一个原理；比如，NLP的学生总是先学好各种概率分布，然后再学习在各种任务数据中的应用，打好基础，事半功倍。
+我们在预训练数据中混合入10%的监督微调数据（a random sample of sft data），用非监督的格式。背后的直觉是预训练让模型专注基础知识p(t_n | t_n-1…)，监督学习让模型专注指令完成p(response | instruction)。在sft的训练过程中，大部分的gradient会指向完成指令的方向，因为数据中的基础知识已经在预训练中学习过。这就是我们让模型自我进化的思想（self-evoluation），这和人类循序渐进的学习知识一个原理；比如，NLP的学生总是先学好各种概率分布，然后再学习在各种任务数据中的应用，打好基础，事半功倍。
 
 #### 6. generation configs
 在测评和上线模型的过程中，我们发现是否使用解码cache (config.json, generation_config.json in model checkpoint folder) 对生成结果的一致性和性能有影响（输入输出token数分别为1024和100的情况下，使用cache的模型qps值约是不使用的7.7倍）。我们的模型基于decoder架构，可以缓存生成过程中每个attention计算使用的key/value投影结果，只增量计算每个新token与历史token的attention，从而将生成每个token时的softmax计算复杂度由O(n*n)降低为O(n*1)。但是否使用cache，会导致是否有额外的mask value参与softmax计算，因此在不同的硬件环境和不同计算精度下，cache可能会导致生成结果的微小差异。我们在自动评测中确定use_cache=true or false，测评结果一致，因此chat web和api都设置为use_cache=true，以保证响应最快的用户体验。
