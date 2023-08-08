@@ -5,6 +5,7 @@
 
 ## 训练数据
 为了补充Llama在中文上的不足，我们继续预训练了1TB数据，约300G tokens，中英文比例约1:1。其中去除了Llama预训练用到的数据(commoncrawl, c4)，补充了中文数据（书籍，百科，网页等）。我们将数据分为train:validation:test三份，loss曲线表明训练对我们的数据有不错的收敛（见图一）
+
 <img width="649" alt="image" src="https://github.com/TigerResearch/TigerBot/assets/12438610/8332c3ed-573d-47a6-8f9d-24526cf05717">
 图一：tigerbot-13-base training and validation loss
 
@@ -15,6 +16,7 @@
 我们在Tigerbot-v2的实验中提出self-evolution技术，即在预训练中混合入10%的sft数据（10% out of sft training data），从而让sft训练大部分的gradient指向完成指令的方向。在Tigerbot-v3探索阶段，我们将这一自我进化的思想进一步推进，提出holistic training的方法，将预训练中的指令完成类数据达到预训练数据的5-10%，这可以达到sft数据的5-20倍；并且在原预训练数据中去重掉和sft类数据知识重复的部分。背后的思想是：指令完成（问答、生成等）是人类语言续写的一部分，我们希望模型在学知识的同时也学习指令完成的模式。这样带来的好处是两方面的：
 1. base model不经过sft就立刻展现出很强的指令完成能力，并且是更泛化的（图二见示例）；我们以squad_v2的阅读理解任务快速测试，tigerbot-13b-base达到tigerbot-13b-chat的准确率（next-token prediction accuracy）的86%.
 2. 由于基础的能力（知识和指令完成的格式）已经在pretrain中学得，sft可以很轻量，而把有限的计算资源投入到alignment中（如ppo, rejection-sampling）。我们实验发现，sft训练大约1万条数据后loss就基本达到convergence的95%。
+
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/a1f94f1f-0f15-48c3-89c8-819a367d7552)
 图二：tigerbot-13b-base的指令完成能力示例，未经过sft/rlhf
 
@@ -38,8 +40,10 @@
 1. 训练过程中使用transformers trainer的next-token prediction accuracy 快速评测决定迭代方向，
 2. 使用经典的中英文benchmark自动评测，我们基于opencompass建立自动评测体系（感谢@opencompass），后续会发布评测数据和代码，以提倡reproducibility。（图三与图四是自动评测结果）
 3. 使用gold dataset人工评测，TigerBot-13B模型更符合人类期望，因此我们决定发布模型。同时我们观察到，benchmark自动评测和人类感知不完全一致，我们此次发布的模型并不是自动评测分数最高的模型，这其中我们权衡了model degeneration, serendipity, helpness和harmness等非量化的因素。
+
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/986fe55a-b752-4c80-8217-1216f9e504aa)
 图三：base model benchmark 测评结果
+
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/4c17a5a9-9b38-4a53-ae40-b10657c4b7e0)
 图四：chat model benchmark 测评结果
 
