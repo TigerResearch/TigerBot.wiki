@@ -5,7 +5,6 @@
 
 ## 训练数据
 为了补充Llama在中文上的不足，我们继续预训练了1TB数据，约300G tokens，中英文比例约1:1。其中去除了Llama预训练用到的数据(commoncrawl, c4)，补充了中文数据（书籍，百科，网页等）。我们将数据分为train:validation:test三份，loss曲线表明训练对我们的数据有不错的收敛（见图一）
-
 <img width="649" alt="image" src="https://github.com/TigerResearch/TigerBot/assets/12438610/8332c3ed-573d-47a6-8f9d-24526cf05717">
 图一：tigerbot-13-base training and validation loss
 
