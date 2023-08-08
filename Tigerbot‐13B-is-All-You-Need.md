@@ -40,7 +40,7 @@
 3. 使用gold dataset人工评测，TigerBot-13B模型更符合人类期望，因此我们决定发布模型。同时我们观察到，benchmark自动评测和人类感知不完全一致，我们此次发布的模型并不是自动评测分数最高的模型，这其中我们权衡了model degeneration, serendipity, helpness和harmness等非量化的因素。
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/986fe55a-b752-4c80-8217-1216f9e504aa)
 图三：base model benchmark 测评结果
-![image](https://github.com/TigerResearch/TigerBot/assets/12438610/3e99095b-3555-4db8-a64f-29910117123f)
+![image](https://github.com/TigerResearch/TigerBot/assets/12438610/4c17a5a9-9b38-4a53-ae40-b10657c4b7e0)
 图四：chat model benchmark 测评结果
 
 ## 结语
