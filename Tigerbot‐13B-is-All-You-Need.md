@@ -18,7 +18,7 @@
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/a1f94f1f-0f15-48c3-89c8-819a367d7552)
 图二：tigerbot-13b-base的指令完成能力示例，未经过sft/rlhf
 
-## rejection-sampling fine-tune with human-in-the-loop
+## Rejection-sampling fine-tune with human-in-the-loop
 在sft训练中，我们加入了rejection-sampling fine-tune，算法如下:
 1. 随机取样sft数据中5-10%的prompts，
 2. 用best candidate chat model对每个prompt随机生成10个generation，
@@ -48,6 +48,8 @@
 
 
 TigerBot demo 在线体验: https://tigerbot.com/chat
+
 Github 项目: https://github.com/Tigerye/TigerBot
+
 微信讨论群
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/ba095e0b-c80e-4463-aabe-f47852550831)
