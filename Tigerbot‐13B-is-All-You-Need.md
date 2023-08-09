@@ -52,7 +52,7 @@
 
 TigerBot demo 在线体验: https://tigerbot.com/chat
 
-Github 项目: https://github.com/Tigerye/TigerBot
+Github 项目: https://github.com/TigerResearch/TigerBot
 
 微信讨论群
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/ba095e0b-c80e-4463-aabe-f47852550831)
