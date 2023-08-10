@@ -4,7 +4,7 @@
 * TigerBot-API: chat和summarization api 将自动升级到TigerBot-13B-chat，对科研教育用户免费，对商用开发者保持价格不变。
 
 ## 训练数据
-为了补充Llama在中文上的不足，我们继续预训练了1TB数据，约300G tokens，中英文比例约1:1。其中去除了Llama预训练用到的数据(commoncrawl, c4)，补充了中文数据（书籍，百科，网页等）。我们将数据分为train:validation:test三份，loss曲线表明训练对我们的数据有不错的收敛（见图一）
+为了补充Llama在中文上的不足，我们继续预训练了1TB数据，约300B tokens，中英文比例约1:1。其中去除了Llama预训练用到的数据(commoncrawl, c4)，补充了中文数据（书籍，百科，网页等）。我们将数据分为train:validation:test三份，loss曲线表明训练对我们的数据有不错的收敛（见图一）
 <img alt="image" src="https://github.com/TigerResearch/TigerBot/assets/12438610/8332c3ed-573d-47a6-8f9d-24526cf05717">
 图一：tigerbot-13-base training and validation loss
 
