@@ -37,8 +37,8 @@
 ## 评测
 我们进行三个步骤的评测：
 1. 训练过程中使用transformers trainer的next-token prediction accuracy 快速评测决定迭代方向，
-2. 使用经典的中英文benchmark自动评测，我们基于opencompass建立自动评测体系（感谢@opencompass），后续会发布评测数据和代码，以提倡reproducibility。（图三与图四是自动评测结果）
-3. 使用gold dataset人工评测，TigerBot-13B模型更符合人类期望，因此我们决定发布模型。同时我们观察到，benchmark自动评测和人类感知不完全一致，我们此次发布的模型并不是自动评测分数最高的模型，这其中我们权衡了model degeneration, serendipity, helpness和harmness等非量化的因素。
+2. 使用经典的中英文13项benchmark自动评测，我们基于opencompass建立自动评测体系（感谢@opencompass），后续会发布评测数据和代码，以提倡reproducibility。（图三与图四是自动评测结果）
+3. 使用gold dataset人工评测模型是否符合人类期望。我们观察到，benchmark自动评测和人类感知不完全一致，我们此次发布的模型并不是自动评测分数最高的模型，这其中我们权衡了model degradation, serendipity, helpness和harmness等非量化的因素。
 
 ![image](https://github.com/TigerResearch/TigerBot/assets/12438610/986fe55a-b752-4c80-8217-1216f9e504aa)
 图三：base model benchmark 测评结果
