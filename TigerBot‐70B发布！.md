@@ -1,7 +1,7 @@
 我们很高兴地发布Tigerbot-70b，继续开源和免费商用，包括：
 1. Tigerbot-70b-base: 在Llama-2-70b的基础上继续预训练，模型综合能力在mmlu等10项主流基准测试中，优于Llama-2-70b，达到业内SOTA。
 
-    a. 用高质量的300 billion token多语言数据，
+    a. 用高质量的300 billion tokens的多语言数据，
 
     b. 算法上使用了GQA, flash-attn, RoPE, holistic-training等技术，
 
