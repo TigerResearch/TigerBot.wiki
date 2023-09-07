@@ -12,7 +12,7 @@
 3. 同步开放Tigerbot-70b-chat-api，继续对教育和科研开发者免费。
 
 ## 模型训练
-Tigerbot-70b是在Llama-2-70b的基础上用高质量的多语言数据300B tokens继续预训练，如下图第一部分训练数据的收敛曲线所示，比之前7b和13b呈现出更好的loss收敛。
+Tigerbot-70b是在Llama-2-70b的基础上用高质量的多语言数据300GB tokens继续预训练，如下图第一部分训练数据的收敛曲线所示，比之前7b和13b呈现出更好的loss收敛。
 
 <img width="743" alt="image" src="https://github.com/TigerResearch/TigerBot/assets/12438610/6ee02cb8-7dd6-49a3-9ca7-c498a2c3aca8">
 
