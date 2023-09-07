@@ -1,7 +1,7 @@
 我们很高兴地发布Tigerbot-70b，继续开源和免费商用，包括：
 1. Tigerbot-70b-base: 在Llama-2-70b的基础上继续预训练，模型综合能力在mmlu等10项主流基准测试中，优于Llama-2-70b，达到业内SOTA。
 
-    a. 用高质量的300GB token多语言数据，
+    a. 用高质量的300G token多语言数据，
 
     b. 算法上使用了GQA, flash-attn, RoPE, holistic-training等技术，
 
@@ -12,7 +12,7 @@
 3. 同步开放Tigerbot-70b-chat-api，继续对教育和科研开发者免费。
 
 ## 模型训练
-Tigerbot-70b是在Llama-2-70b的基础上用高质量的多语言数据300GB tokens继续预训练，如下图第一部分训练数据的收敛曲线所示，比之前7b和13b呈现出更好的loss收敛。
+Tigerbot-70b是在Llama-2-70b的基础上用高质量的多语言数据300G tokens继续预训练，如下图第一部分训练数据的收敛曲线所示，比之前7b和13b呈现出更好的loss收敛。
 
 <img width="743" alt="image" src="https://github.com/TigerResearch/TigerBot/assets/12438610/6ee02cb8-7dd6-49a3-9ca7-c498a2c3aca8">
 
