@@ -1,4 +1,4 @@
-TigerBot依靠自身不断进化的理解能力，实现了函数调用(Funcation Calling)的功能。我们日常生活中很多任务是结构化的，比如计算、股价查询、点外卖、订机票等。而另一方面人类交互的自然语言是非结构化的。TigerBot作为一个SOTA的大模型已逐渐胜任将泛化的用户prompt准确的转化成结构话的任务指令，这使得基于大模型的用户交互界面能够开始完成任务，与世界交互。我们从13B模型开始开发函数调用的API，至近期我们试验发现Tigerbot-70b-chat的理解和抽取能力已经能够胜任大部分日常函数调用功能。在一些细分领域，经过领域数据（natural prompt --> json function input）的微调训练，表现可以达到生产可用。在此，我们开放tigerbot-70b-chat和tigerbot-13b-chat api的function calling功能，期待开发者们写出各种奇妙的agent。
+TigerBot依靠自身不断进化的理解能力，实现了函数调用（Funcation Calling）的功能。我们日常生活中很多任务是结构化的，比如计算、股价查询、点外卖、订机票等。而另一方面人类交互的自然语言是非结构化的。TigerBot作为一个SOTA的大模型已逐渐胜任将泛化的用户prompt准确的转化成结构话的任务指令，这使得基于大模型的用户交互界面能够开始完成任务，与世界交互。我们从13B模型开始开发函数调用的API，至近期我们试验发现Tigerbot-70b-chat的理解和抽取能力已经能够胜任大部分日常函数调用功能。在一些细分领域，经过领域数据（natural prompt --> json function input）的微调训练，表现可以达到生产可用。在此，我们开放tigerbot-70b-chat和tigerbot-13b-chat api的function calling功能，期待开发者们写出各种奇妙的agent。
 
 ### 使用方法
 函数调用（Function Calling）提供从用户查询中提取指定函数的指定参数的功能。该功能可以方便地与你提供的函数（如第三方API）进行集成，让用户使用自然语言调用函数。一般通过以下流程实现：
